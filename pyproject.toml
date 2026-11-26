@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytest-log-triage"
+version = "0.1.0"
+description = "A lightweight pytest plugin for failure log clustering, evidence-grounded AI triage, and human-in-the-loop feedback."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Meng Lingqian" }
+]
+dependencies = [
+  "pytest>=7.0",
+]
+
+[project.entry-points.pytest11]
+log_triage = "pytest_log_triage.plugin"
+
+[project.scripts]
+pytest-log-triage = "pytest_log_triage.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

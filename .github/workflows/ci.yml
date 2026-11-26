@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install plugin in editable mode
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Run unit and pytester E2E tests
+        run: pytest -v
+
+      - name: Run golden clustering & triage benchmark
+        run: |
+          python eval/run_eval.py --mode rule
+          python eval/run_eval.py --mode mock
+
+      - name: Run demo semiconductor failure suite & generate Markdown + HTML reports
+        run: |
+          pytest examples/demo_suite --triage --triage-mode=rule --triage-out=triage-report.md -q --tb=no || true
+          pytest examples/demo_suite --triage --triage-mode=rule --triage-out=triage-report.html -q --tb=no || true
+          test -f triage-report.md
+          test -f triage-report.html
+
+      - name: Upload triage reports as workflow artifacts
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: triage-demo-reports
+          path: |
+            triage-report.md
+            triage-report.html

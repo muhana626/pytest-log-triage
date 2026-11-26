@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "fingerprint": "fp_3c1bf3d3",
+      "exc_type": "KeyError",
+      "normalized_message": "'chamber_state'",
+      "top_frame": "test_semiconductor_sim.py:24",
+      "category": "contract_mismatch",
+      "root_cause": "contract_mismatch",
+      "fix_suggestion": "按人工确认的根因排查处理。",
+      "wrong_ai_diagnosis": "contract_mismatch",
+      "mistake_reason": "真实原因是上游 C++ 接口字段改名导致的 contract_mismatch",
+      "verified_by": "human",
+      "updated_at": "2026-11-26T15:39:26Z"
+    }
+  ]
+}

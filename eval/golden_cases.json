@@ -1,0 +1,53 @@
+{
+  "description": "Golden evaluation set covering 6 common failure categories (100 expanded failures for clustering & triage benchmark).",
+  "templates": [
+    {
+      "name": "rpc_arm_timeout",
+      "repeat": 30,
+      "expected_category": "env_timeout",
+      "exc_type": "TimeoutError",
+      "message_template": "2026-11-26 10:00:{idx:02d} RPC move_arm to simulator:{port} timed out after {dur}ms",
+      "top_frame": "rpc_proxy.py:42"
+    },
+    {
+      "name": "simulator_disconnect",
+      "repeat": 20,
+      "expected_category": "connection_error",
+      "exc_type": "ConnectionResetError",
+      "message_template": "Connection reset by peer on simulator:{port} session=req_{idx}",
+      "top_frame": "transport.py:95"
+    },
+    {
+      "name": "cpp_contract_rename",
+      "repeat": 18,
+      "expected_category": "contract_mismatch",
+      "exc_type": "KeyError",
+      "message_template": "'chamber_state'",
+      "top_frame": "chamber_proxy.py:28"
+    },
+    {
+      "name": "alarm_state_conflict",
+      "repeat": 15,
+      "expected_category": "state_conflict",
+      "exc_type": "RuntimeError",
+      "message_template": "Illegal state transition for recipe={recipe}: simulator is in ALARM state",
+      "top_frame": "recipe_runner.py:67"
+    },
+    {
+      "name": "wafer_alignment_drift",
+      "repeat": 12,
+      "expected_category": "assertion_bug",
+      "exc_type": "AssertionError",
+      "message_template": "alignment drift expected={idx}, actual={actual}",
+      "top_frame": "test_align.py:19"
+    },
+    {
+      "name": "unknown_native_crash",
+      "repeat": 5,
+      "expected_category": "unknown",
+      "exc_type": "RuntimeError",
+      "message_template": "native code returned opaque status 0x00000{idx:03x}",
+      "top_frame": "native_bridge.py:114"
+    }
+  ]
+}
